@@ -1,0 +1,108 @@
+plugins {
+    id 'java'
+    id 'base'
+    id 'com.vanniktech.maven.publish' version '0.34.0'
+    id 'java-library'
+    id 'signing'
+}
+
+group = 'io.github.billwrightcuprof'
+version = '1.3.0'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    pomName = 'CSCI-4448/5448 Polymorphia Strategy Interface'
+    pomDescription = 'This small library defines the interface for creating strategies.'
+    pomUrl = 'https://github.com/BillWrightCUProf/PolymorphiaStrategyInterface'
+    pomLicenseName = 'The Apache License, Version 2.0'
+    pomLicenseUrl = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+    pomDeveloperId = 'billwright'
+    pomDeveloperName = 'Bill Wright'
+    pomDeveloperEmail = 'bill.wright@colorado.edu'
+    pomScmConnection = 'scm:git:https://github.com/BillWrightCUProf/PolymorphiaStrategyInterface.git'
+    pomScmDeveloperConnection = 'scm:git:ssh://git@github.com/BillWrightCUProf/PolymorphiaStrategyInterface.git'
+    pomScmUrl = 'https://github.com/BillWrightCUProf/PolymorphiaStrategyInterface'
+}
+
+java {
+    sourceCompatibility = 25
+    targetCompatibility = 25
+    withSourcesJar()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.quiet()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+signing {
+    useGpgCmd()
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.addStringOption('Xdoclint:none', '-quiet')
+    options.quiet()
+}
+
+afterEvaluate {
+    tasks.named('generateMetadataFileForMavenPublication') {
+        dependsOn(tasks.named('plainJavadocJar'))
+    }
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+
+    signAllPublications()
+
+    coordinates(
+            project.group.toString(),
+            project.name,
+            project.version.toString()
+    )
+
+    pom {
+        name = "${rootProject.ext.pomName} - ${project.name}"
+        description = rootProject.ext.pomDescription
+        url = rootProject.ext.pomUrl
+
+        licenses {
+            license {
+                name = rootProject.ext.pomLicenseName
+                url = rootProject.ext.pomLicenseUrl
+            }
+        }
+
+        developers {
+            developer {
+                id = rootProject.ext.pomDeveloperId
+                name = rootProject.ext.pomDeveloperName
+                email = rootProject.ext.pomDeveloperEmail
+            }
+        }
+
+        scm {
+            url = rootProject.ext.pomScmUrl
+            connection = rootProject.ext.pomScmConnection
+            developerConnection = rootProject.ext.pomScmDeveloperConnection
+        }
+    }
+}
