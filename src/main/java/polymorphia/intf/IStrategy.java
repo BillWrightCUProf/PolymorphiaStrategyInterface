@@ -52,6 +52,10 @@ public interface IStrategy {
             possibleChoices.add(CommandIntent.createFightChoice(creature));
         }
 
+        for (CharacterInfo creature : room.creatures()) {
+            possibleChoices.add(CommandIntent.createFightToDeathChoice(creature));
+        }
+
         for (ArtifactInfo artifact : room.artifacts()) {
             possibleChoices.add(CommandIntent.createTakeChoice(artifact));
         }
