@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.billwrightcuprof",
+    "module": "PolymorphiaStrategyInterface",
+    "version": "2.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "PolymorphiaStrategyInterface-2.1.0.jar",
+          "url": "PolymorphiaStrategyInterface-2.1.0.jar",
+          "size": 15429,
+          "sha512": "93fb0fe409c0d8c51ea7afd3f2c129d2fb05ce9cffe062944535fb29c963b55b0ef64a5fca9164dccd8f038043fdc5348d8dd55657b8aac158d7466a3b3ffbf3",
+          "sha256": "8658e0647452254a8385002366c20c8bac3d505d8aa0d80621d0f7081dacc114",
+          "sha1": "6735adb533ef08af163f225af8b831d7fa87fcfb",
+          "md5": "b793b4c3912f82c91a941cc52941e659"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "PolymorphiaStrategyInterface-2.1.0.jar",
+          "url": "PolymorphiaStrategyInterface-2.1.0.jar",
+          "size": 15429,
+          "sha512": "93fb0fe409c0d8c51ea7afd3f2c129d2fb05ce9cffe062944535fb29c963b55b0ef64a5fca9164dccd8f038043fdc5348d8dd55657b8aac158d7466a3b3ffbf3",
+          "sha256": "8658e0647452254a8385002366c20c8bac3d505d8aa0d80621d0f7081dacc114",
+          "sha1": "6735adb533ef08af163f225af8b831d7fa87fcfb",
+          "md5": "b793b4c3912f82c91a941cc52941e659"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "PolymorphiaStrategyInterface-2.1.0-sources.jar",
+          "url": "PolymorphiaStrategyInterface-2.1.0-sources.jar",
+          "size": 3290,
+          "sha512": "a79193871621c5fb48560e9fdce6abf8ceb840c87c761e77aac08e3d452dde1df9554aa8bf0331596b3cfbe585fafc0a0e58261b08a95df7a2300ab57449f1e0",
+          "sha256": "eb1bd7044e7da58db6e9ed4ce2389f61ce8c22d55176f06bf28130e09ba3b91b",
+          "sha1": "8ee96801d1587d9a0cebafe8e8040bd7883401ed",
+          "md5": "f222d69e0b4992c6b427e64fb5a60240"
+        }
+      ]
+    }
+  ]
+}
